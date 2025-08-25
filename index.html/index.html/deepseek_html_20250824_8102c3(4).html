@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locus</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #007AFF;
+            --primary-dark: #0056CC;
+            --secondary: #8E8E93;
+            --success: #34C759;
+            --warning: #FF9500;
+            --danger: #FF3B30;
+            --dark: #1D1D1F;
+            --light: #F5F5F7;
+            --gray: #86868B;
+            --card-bg: #FFFFFF;
+            --background: #F5F5F7;
+            --text-color: #1D1D1F;
+            --gradient: linear-gradient(135deg, #007AFF, #00C7FF);
+        }
+
+        [data-theme="dark"] {
+            --card-bg: #2C2C2E;
+            --background: #1C1C1E;
+            --text-color: #FFFFFF;
+            --light: #3A3A3C;
+            --gray: #8E8E93;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--background);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Écran de connexion */
+        #login-screen {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 42px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 122, 255, 0.3);
+        }
+
+        .logo::after {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            top: 18px;
+            right: 18px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+        }
+
+        .logo-text {
+            font-size: 3.2em;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+        }
+
+        .tagline {
+            color: var(--gray);
+            font-size: 1.1em;
+            margin-top: 10px;
+            font-weight: 400;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--light);
+            border-radius: 12px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 1em;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--gray);
+        }
+
+        .signup-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Interface principale */
+        #main-screen {
+            display: none;
+            min-height: 100vh;
+            background: var(--background);
+            padding-bottom: 80px;
+        }
+
+        .main-header {
+            background: var(--card-bg);
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h1 {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .welcome-text p {
+            color: var(--gray);
+            font-size: 0.95em;
+            font-weight: 400;
+        }
+
+        .profile-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 27.5px;
+            background: var(--gradient);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            color: white;
+            box-shadow: 0 6px 20px rgba(0, 122, 255, 0.25);
+        }
+
+        /* Service Cards */
+        .services-section {
+            padding: 30px 20px;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-card i {
+            font-size: 3.5em;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 12px;
+            color: var(--text-color);
+            font-weight: 700;
+        }
+
+        /* Interface Service */
+        #service-interface {
+            display: none;
+            padding: 20px;
+            background: var(--background);
+            min-height: 100vh;
+        }
+
+        .client-info {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .info-value {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .info-value.editable {
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+
+        .info-value.editable:hover {
+            background-color: rgba(0, 122, 255, 0.1);
+        }
+
+        .info-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--light);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 1em;
+        }
+
+        .edit-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            justify-content: flex-end;
+        }
+
+        .edit-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .save-btn {
+            background: var(--success);
+            color: white;
+        }
+
+        .cancel-btn {
+            background: var(--gray);
+            color: white;
+        }
+
+        .map-container {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        #map {
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .map-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .action-btn {
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background: var(--gray);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Navigation Bottom */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 18px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray);
+            padding: 10px;
+            border-radius: 12px;
+            min-width: 60px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn.active {
+            color: var(--primary);
+            background: rgba(0, 122, 255, 0.1);
+        }
+
+        .nav-btn i {
+            font-size: 1.6em;
+        }
+
+        /* Page Profil */
+        #profile-screen {
+            display: none;
+            min-height: 100vh;
+            background: var(--background);
+            padding: 20px;
+            padding-bottom: 80px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-content {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .profile-picture {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--gradient);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: white;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-picture input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .profile-form {
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--light);
+            border-radius: 10px;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .theme-switch {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light);
+            margin-bottom: 20px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--gray);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Page Recherche */
+        #search-screen {
+            display: none;
+            min-height: 100vh;
+            background: var(--background);
+            padding: 20px;
+            padding-bottom: 80px;
+        }
+
+        .search-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .search-bar {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 12px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--text-color);
+            font-size: 1.1em;
+            padding: 8px 15px;
+            outline: none;
+        }
+
+        .search-bar i {
+            color: var(--gray);
+            font-size: 1.2em;
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--light);
+            border-radius: 12px;
+            color: var(--text-color);
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .search-results {
+            display: grid;
+            gap: 20px;
+        }
+
+        .result-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .result-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5em;
+        }
+
+        .result-info {
+            flex: 1;
+        }
+
+        .result-info h3 {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .result-info p {
+            color: var(--gray);
+            font-size: 0.9em;
+        }
+
+        .result-distance {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Page Revenus */
+        #earnings-screen {
+            display: none;
+            min-height: 100vh;
+            background: var(--background);
+            padding: 20px;
+            padding-bottom: 80px;
+        }
+
+        .earnings-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .earnings-summary {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .total-earnings {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        .earnings-label {
+            color: var(--gray);
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .earnings-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9em;
+        }
+
+        .payment-methods {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .payment-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .payment-option {
+            background: var(--light);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+        }
+
+        .payment-option.active {
+            border-color: var(--primary);
+            background: rgba(0, 122, 255, 0.1);
+        }
+
+        .payment-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .payment-name {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .withdraw-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1em;
+        }
+
+        .transaction-history {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-info h3 {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .transaction-info p {
+            color: var(--gray);
+            font-size: 0.9em;
+        }
+
+        .transaction-amount {
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        @media (max-width: 768px) {
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .earnings-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Écran de connexion -->
+    <div id="login-screen">
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="logo">L</div>
+                <div class="logo-text">Locus</div>
+                <div class="tagline">Votre partenaire de livraison intelligent</div>
+            </div>
+
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="email">Adresse email</label>
+                    <input type="email" id="email" placeholder="entrez@votre.email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" placeholder="Votre mot de passe">
+                </div>
+
+                <button class="login-btn" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Se connecter
+                </button>
+
+                <div class="signup-link">
+                    Nouveau sur Locus ? <a href="#" onclick="showSignup()">Créer un compte</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interface principale -->
+    <div id="main-screen">
+        <div class="main-header">
+            <div class="welcome-text">
+                <h1>Bonjour, John 👋</h1>
+                <p>Prêt pour une nouvelle journée de livraisons ?</p>
+            </div>
+            <button class="profile-btn" onclick="showScreen('profile')">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+
+        <!-- Services -->
+        <div class="services-section">
+            <div class="section-title">
+                <i class="fas fa-rocket"></i>
+                Services disponibles
+            </div>
+            <div class="service-grid">
+                <div class="service-card" onclick="selectService('uber')">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Uber Eats</h3>
+                    <p>Livraison de repas et plats préparés</p>
+                </div>
+                <div class="service-card" onclick="selectService('taxi')">
+                    <i class="fas fa-car"></i>
+                    <h3>Transport</h3>
+                    <p>Service de transport de personnes</p>
+                </div>
+                <div class="service-card" onclick="selectService('poste')">
+                    <i class="fas fa-box"></i>
+                    <h3>Colis Express</h3>
+                    <p>Livraison de packages et colis</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation du bas -->
+        <div class="bottom-nav">
+            <button class="nav-btn active" onclick="showScreen('main')">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </button>
+            <button class="nav-btn" onclick="showScreen('search')">
+                <i class="fas fa-search"></i>
+                <span>Recherche</span>
+            </button>
+            <button class="nav-btn" onclick="showScreen('earnings')">
+                <i class="fas fa-euro-sign"></i>
+                <span>Revenus</span>
+            </button>
+            <button class="nav-btn" onclick="showScreen('profile')">
+                <i class="fas fa-cog"></i>
+                <span>Profil</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Interface Service -->
+    <div id="service-interface">
+        <button class="back-btn" onclick="showScreen('main')">
+            <i class="fas fa-arrow-left"></i>
+            Retour à l'accueil
+        </button>
+
+        <div class="client-info">
+            <h3 style="margin-bottom: 20px; color: var(--text-color);">📋 Informations Client</h3>
+            <div class="info-item">
+                <span class="info-label">👤 Nom:</span>
+                <span class="info-value editable" id="client-name" onclick="editClientInfo('client-name')">Marie Dupont</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">📞 Téléphone:</span>
+                <span class="info-value editable" id="client-phone" onclick="editClientInfo('client-phone')">+33 6 12 34 56 78</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">🏠 Adresse:</span>
+                <span class="info-value editable" id="client-address" onclick="editClientInfo('client-address')">15 Rue de Paris, 75001 Paris</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">📝 Instructions:</span>
+                <span class="info-value editable" id="client-instructions" onclick="editClientInfo('client-instructions')">Sonner à l'interphone B - 3ème étage</span>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <h3 style="margin-bottom: 15px; color: var(--text-color);">🗺️ Navigation</h3>
+            <div id="map">
+                <div style="text-align: center;">
+                    <i class="fas fa-map-marked-alt" style="font-size: 3em; margin-bottom: 10px;"></i>
+                    <p>Chargement de la carte...</p>
+                </div>
+            </div>
+            <div class="map-controls">
+                <button class="map-btn" onclick="openGoogleMaps()">
+                    <i class="fab fa-google"></i>
+                    Google Maps
+                </button>
+                <button class="map-btn" onclick="openWaze()">
+                    <i class="fas fa-car"></i>
+                    Waze
+                </button>
+                <button class="map-btn" onclick="startCarPlay()">
+                    <i class="fab fa-apple"></i>
+                    CarPlay
+                </button>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="action-btn" onclick="callClient()">
+                <i class="fas fa-phone"></i>
+                Appeler le client
+            </button>
+            <button class="action-btn" onclick="startIAAssistant()" style="background: var(--success);">
+                <i class="fas fa-robot"></i>
+                Assistant IA
+            </button>
+            <button class="action-btn" onclick="navigateToDestination()" style="background: var(--warning);">
+                <i class="fas fa-route"></i>
+                Itinéraire
+            </button>
+            <button class="action-btn" onclick="completeDelivery()" style="background: var(--success);">
+                <i class="fas fa-check-circle"></i>
+                Livraison terminée
+            </button>
+        </div>
+    </div>
+
+    <!-- Page Profil -->
+    <div id="profile-screen">
+        <div class="profile-header">
+            <button class="back-btn" onclick="showScreen('main')">
+                <i class="fas fa-arrow-left"></i>
+                Retour
+            </button>
+            <h1 style="margin-left: 20px; color: var(--text-color);">👤 Mon Profil</h1>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-picture" id="profile-picture-container">
+                <i class="fas fa-user" id="profile-icon"></i>
+                <input type="file" id="profile-upload" accept="image/*">
+            </div>
+
+            <div class="profile-form">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" id="profile-name" value="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="profile-email" value="john.doe@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" id="profile-phone" value="+33 6 12 34 56 78">
+                </div>
+
+                <div class="theme-switch">
+                    <span>🌙 Mode sombre</span>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <button class="action-btn" style="width: 100%;" onclick="saveProfile()">
+                    <i class="fas fa-save"></i>
+                    Enregistrer les modifications
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Recherche -->
+    <div id="search-screen">
+        <div class="search-header">
+            <button class="back-btn" onclick="showScreen('main')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Rechercher une adresse, un client...">
+            </div>
+        </div>
+
+        <div class="search-filters">
+            <button class="filter-btn active">Tous</button>
+            <button class="filter-btn">Proches</button>
+            <button class="filter-btn">Livraisons</button>
+            <button class="filter-btn">Courses</button>
+            <button class="filter-btn">Express</button>
+        </div>
+
+        <div class="search-results">
+            <div class="result-card">
+                <div class="result-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="result-info">
+                    <h3>Restaurant Le Délicieux</h3>
+                    <p>12 Rue de la Gastronomie, Paris</p>
+                </div>
+                <div class="result-distance">1.2 km</div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="result-info">
+                    <h3>Sophie Martin</h3>
+                    <p>24 Avenue des Champs, Paris</p>
+                </div>
+                <div class="result-distance">0.8 km</div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="result-info">
+                    <h3>Bureau Central</h3>
+                    <p>5 Rue des Affaires, Paris</p>
+                </div>
+                <div class="result-distance">2.1 km</div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div class="result-info">
+                    <h3>Supermarché QuickShop</h3>
+                    <p>37 Boulevard des Courses, Paris</p>
+                </div>
+                <div class="result-distance">1.5 km</div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="result-info">
+                    <h3>Cadeau - Anniversaire</h3>
+                    <p>9 Impasse des Surprises, Paris</p>
+                </div>
+                <div class="result-distance">3.2 km</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Revenus -->
+    <div id="earnings-screen">
+        <div class="earnings-header">
+            <button class="back-btn" onclick="showScreen('main')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1 style="margin-left: 20px; color: var(--text-color);">💰 Mes Revenus</h1>
+        </div>
+
+        <div class="earnings-summary">
+            <div class="total-earnings">€427,50</div>
+            <div class="earnings-label">Gains totaux ce mois-ci</div>
+            
+            <div class="earnings-stats">
+                <div class="stat-card">
+                    <div class="stat-value">€327,50</div>
+                    <div class="stat-label">Livraisons</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">€100,00</div>
+                    <div class="stat-label">Pourboires</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Courses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">4.8/5</div>
+                    <div class="stat-label">Évaluation</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-methods">
+            <div class="payment-title">Méthodes de paiement</div>
+            
+            <div class="payment-options">
+                <div class="payment-option active" onclick="selectPayment('card')">
+                    <div class="payment-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="payment-name">Carte Bancaire</div>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('paypal')">
+                    <div class="payment-icon">
+                        <i class="fab fa-paypal"></i>
+                    </div>
+                    <div class="payment-name">PayPal</div>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('apple')">
+                    <div class="payment-icon">
+                        <i class="fab fa-apple"></i>
+                    </div>
+                    <div class="payment-name">Apple Pay</div>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('google')">
+                    <div class="payment-icon">
+                        <i class="fab fa-google-pay"></i>
+                    </div>
+                    <div class="payment-name">Google Pay</div>
+                </div>
+            </div>
+            
+            <button class="withdraw-btn" onclick="withdrawFunds()">
+                <i class="fas fa-euro-sign"></i>
+                Retirer mes fonds
+            </button>
+        </div>
+
+        <div class="transaction-history">
+            <div class="payment-title">Historique des transactions</div>
+            
+            <div class="transaction-item">
+                <div class="transaction-info">
+                    <h3>Livraison #2845</h3>
+                    <p>12 Oct 2023, 14:30</p>
+                </div>
+                <div class="transaction-amount">+€12,50</div>
+            </div>
+            
+            <div class="transaction-item">
+                <div class="transaction-info">
+                    <h3>Livraison #2841</h3>
+                    <p>12 Oct 2023, 12:15</p>
+                </div>
+                <div class="transaction-amount">+€9,80</div>
+            </div>
+            
+            <div class="transaction-item">
+                <div class="transaction-info">
+                    <h3>Pourboire - Client</h3>
+                    <p>11 Oct 2023, 19:40</p>
+                </div>
+                <div class="transaction-amount">+€5,00</div>
+            </div>
+            
+            <div class="transaction-item">
+                <div class="transaction-info">
+                    <h3>Livraison #2832</h3>
+                    <p>11 Oct 2023, 18:20</p>
+                </div>
+                <div class="transaction-amount">+€11,20</div>
+            </div>
+            
+            <div class="transaction-item">
+                <div class="transaction-info">
+                    <h3>Retrait</h3>
+                    <p>10 Oct 2023, 09:15</p>
+                </div>
+                <div class="transaction-amount" style="color: var(--danger);">-€150,00</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données des services
+        const serviceData = {
+            uber: {
+                name: "Marie Dupont",
+                phone: "+33 6 98 76 54 32",
+                address: "22 Avenue des Champs, 75008 Paris",
+                instructions: "Sonner à l'interphone B - 3ème étage",
+                coordinates: { lat: 48.8698, lng: 2.3070 }
+            },
+            taxi: {
+                name: "Pierre Martin",
+                phone: "+33 6 55 44 33 22", 
+                address: "8 Rue de la Paix, 75002 Paris",
+                instructions: "Stationner devant l'entrée principale",
+                coordinates: { lat: 48.8686, lng: 2.3294 }
+            },
+            poste: {
+                name: "Sophie Dubois",
+                phone: "+33 6 11 22 33 44",
+                address: "45 Boulevard Saint-Germain, 75005 Paris",
+                instructions: "Déposer au gardien - Bureau de l'accueil",
+                coordinates: { lat: 48.8510, lng: 2.3370 }
+            }
+        };
+
+        let currentService = null;
+        let currentPosition = { lat: 48.8566, lng: 2.3522 }; // Position actuelle (Paris)
+        let editingElement = null;
+        let selectedPayment = 'card';
+
+        // Fonction de connexion
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email && password) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-screen').style.display = 'block';
+                
+                // Demander la géolocalisation
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            currentPosition = {
+                                lat: position.coords.latitude,
+                                lng: position.coords.longitude
+                            };
+                        },
+                        (error) => {
+                            console.log('Géolocalisation non disponible, utilisation de Paris par défaut');
+                        }
+                    );
+                }
+            } else {
+                alert('Veuillez remplir tous les champs');
+            }
+        }
+
+        function showSignup() {
+            alert('Page d\'inscription en cours de développement');
+        }
+
+        // Navigation
+        function showScreen(screen) {
+            document.getElementById('main-screen').style.display = 'none';
+            document.getElementById('service-interface').style.display = 'none';
+            document.getElementById('profile-screen').style.display = 'none';
+            document.getElementById('search-screen').style.display = 'none';
+            document.getElementById('earnings-screen').style.display = 'none';
+            
+            if (screen === 'main') {
+                document.getElementById('main-screen').style.display = 'block';
+            } else if (screen === 'profile') {
+                document.getElementById('profile-screen').style.display = 'block';
+            } else if (screen === 'search') {
+                document.getElementById('search-screen').style.display = 'block';
+            } else if (screen === 'earnings') {
+                document.getElementById('earnings-screen').style.display = 'block';
+            }
+            
+            // Mettre à jour la navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            if (screen === 'main') {
+                document.querySelector('.nav-btn:nth-child(1)').classList.add('active');
+            } else if (screen === 'search') {
+                document.querySelector('.nav-btn:nth-child(2)').classList.add('active');
+            } else if (screen === 'earnings') {
+                document.querySelector('.nav-btn:nth-child(3)').classList.add('active');
+            } else if (screen === 'profile') {
+                document.querySelector('.nav-btn:nth-child(4)').classList.add('active');
+            }
+        }
+
+        // Édition des informations client
+        function editClientInfo(elementId) {
+            // Si on est déjà en mode édition, on annule
+            if (editingElement) {
+                cancelEdit();
+            }
+            
+            const element = document.getElementById(elementId);
+            const originalValue = element.textContent;
+            
+            // Remplacer le texte par un champ de saisie
+            element.innerHTML = `
+                <input type="text" class="info-input" value="${originalValue}">
+                <div class="edit-buttons">
+                    <button class="edit-btn save-btn" onclick="saveClientInfo('${elementId}')">Enregistrer</button>
+                    <button class="edit-btn cancel-btn" onclick="cancelEdit()">Annuler</button>
+                </div>
+            `;
+            
+            editingElement = elementId;
+        }
+
+        function saveClientInfo(elementId) {
+            const element = document.getElementById(elementId);
+            const input = element.querySelector('input');
+            const newValue = input.value;
+            
+            // Mettre à jour l'élément avec la nouvelle valeur
+            element.innerHTML = newValue;
+            element.classList.add('editable');
+            element.setAttribute('onclick', `editClientInfo('${elementId}')`);
+            
+            // Mettre à jour les données du service
+            if (currentService) {
+                const fieldName = elementId.replace('client-', '');
+                serviceData[currentService][fieldName] = newValue;
+            }
+            
+            editingElement = null;
+        }
+
+        function cancelEdit() {
+            if (!editingElement) return;
+            
+            const element = document.getElementById(editingElement);
+            const originalValue = serviceData[currentService][editingElement.replace('client-', '')];
+            
+            // Restaurer la valeur originale
+            element.innerHTML = originalValue;
+            element.classList.add('editable');
+            element.setAttribute('onclick', `editClientInfo('${editingElement}')`);
+            
+            editingElement = null;
+        }
+
+        // Sélection de service
+        function selectService(service) {
+            currentService = service;
+            const data = serviceData[service];
+            
+            // Mettre à jour les informations client
+            document.getElementById('client-name').textContent = data.name;
+            document.getElementById('client-phone').textContent = data.phone;
+            document.getElementById('client-address').textContent = data.address;
+            document.getElementById('client-instructions').textContent = data.instructions;
+            
+            // Afficher l'interface de service
+            document.getElementById('main-screen').style.display = 'none';
+            document.getElementById('service-interface').style.display = 'block';
+            
+            // Initialiser la carte
+            initializeMap(data.coordinates);
+        }
+
+        function initializeMap(destination) {
+            const mapElement = document.getElementById('map');
+            mapElement.innerHTML = `
+                <div style="padding: 20px; text-align: center;">
+                    <i class="fas fa-map-marked-alt" style="font-size: 3em; color: var(--primary); margin-bottom: 15px;"></i>
+                    <h4 style="color: var(--text-color); margin-bottom: 10px;">Carte Interactive</h4>
+                    <p style="color: var(--gray); margin-bottom: 15px;">Destination: ${serviceData[currentService].address}</p>
+                    <div style="background: var(--primary); color: white; padding: 10px; border-radius: 10px; margin: 10px 0;">
+                        <i class="fas fa-road"></i> Distance: ${calculateDistance(currentPosition, destination).toFixed(1)} km
+                    </div>
+                    <div style="background: var(--success); color: white; padding: 10px; border-radius: 10px;">
+                        <i class="fas fa-clock"></i> Temps estimé: ${calculateTime(currentPosition, destination)} min
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateDistance(pos1, pos2) {
+            // Calcul de distance simplifié (formule haversine simplifiée)
+            const R = 6371; // Rayon de la Terre en km
+            const dLat = (pos2.lat - pos1.lat) * Math.PI / 180;
+            const dLon = (pos2.lng - pos1.lng) * Math.PI / 180;
+            const a = 
+                Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(pos1.lat * Math.PI / 180) * Math.cos(pos2.lat * Math.PI / 180) * 
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        function calculateTime(pos1, pos2) {
+            const distance = calculateDistance(pos1, pos2);
+            return Math.round(distance * 3); // Estimation 3 min/km
+        }
+
+        // Actions de livraison
+        function callClient() {
+            const phone = document.getElementById('client-phone').textContent;
+            alert(`📞 Appel en cours vers ${phone}...\nL'IA va gérer la conversation.`);
+            
+            // Simulation appel IA
+            setTimeout(() => {
+                alert("✅ Appel terminé - Client confirmé et informé");
+            }, 2000);
+        }
+
+        function startIAAssistant() {
+            alert("🤖 Assistant IA activé !\n\nL'IA va :\n• Confirmer la livraison\n• Donner les instructions\n• Gérer les communications\n• Optimiser l'itinéraire");
+        }
+
+        function navigateToDestination() {
+            const address = document.getElementById('client-address').textContent;
+            alert(`🗺️ Navigation vers : ${address}\n\nOuverture de l'application de navigation...`);
+        }
+
+        function completeDelivery() {
+            alert('✅ Livraison marquée comme terminée !\n\n• Client notifié\n• Paiement traité\n• Statistiques mises à jour');
+            showScreen('main');
+        }
+
+        // Intégrations navigation
+        function openGoogleMaps() {
+            const address = encodeURIComponent(document.getElementById('client-address').textContent);
+            window.open(`https://www.google.com/maps/dir/?api=1&destination=${address}`, '_blank');
+        }
+
+        function openWaze() {
+            const address = encodeURIComponent(document.getElementById('client-address').textContent);
+            window.open(`https://www.waze.com/ul?q=${address}&navigate=yes`, '_blank');
+        }
+
+        function startCarPlay() {
+            alert('🚗 Connexion CarPlay activée\n\nNavigation projetée sur l\'écran de votre véhicule');
+        }
+
+        // Gestion de la photo de profil
+        document.getElementById('profile-upload').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const container = document.getElementById('profile-picture-container');
+                    const icon = document.getElementById('profile-icon');
+                    
+                    icon.style.display = 'none';
+                    container.innerHTML = `
+                        <img src="${e.target.result}" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;">
+                        <input type="file" id="profile-upload" accept="image/*">
+                    `;
+                    
+                    // Ré-attacher l'event listener
+                    document.getElementById('profile-upload').addEventListener('change', arguments.callee);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function saveProfile() {
+            const name = document.getElementById('profile-name').value;
+            const email = document.getElementById('profile-email').value;
+            const phone = document.getElementById('profile-phone').value;
+            
+            // Mettre à jour le nom dans l'en-tête
+            document.querySelector('.welcome-text h1').textContent = `Bonjour, ${name.split(' ')[0]} 👋`;
+            
+            alert('✅ Profil mis à jour avec succès');
+            showScreen('main');
+        }
+
+        // Gestion des paiements
+        function selectPayment(method) {
+            selectedPayment = method;
+            
+            // Mettre à jour l'interface
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            
+            document.querySelector(`.payment-option[onclick="selectPayment('${method}')"]`).classList.add('active');
+        }
+
+        function withdrawFunds() {
+            alert(`💸 Retrait demandé via ${getPaymentMethodName(selectedPayment)}\n\nVos fonds seront transférés dans les 24-48h.`);
+        }
+
+        function getPaymentMethodName(method) {
+            switch(method) {
+                case 'card': return 'Carte Bancaire';
+                case 'paypal': return 'PayPal';
+                case 'apple': return 'Apple Pay';
+                case 'google': return 'Google Pay';
+                default: return 'Méthode inconnue';
+            }
+        }
+
+        // Recherche
+        document.getElementById('search-input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const resultCards = document.querySelectorAll('.result-card');
+            
+            resultCards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Filtres de recherche
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Changement de thème
+        document.getElementById('theme-toggle').addEventListener('change', function() {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        });
+
+        // Charger le thème sauvegardé
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            document.body.setAttribute('data-theme', savedTheme);
+            document.getElementById('theme-toggle').checked = savedTheme === 'dark';
+        }
+
+        // Simulation de connexion automatique
+        setTimeout(() => {
+            document.getElementById('email').value = 'test@locus.com';
+            document.getElementById('password').value = 'password123';
+        }, 1000);
+    </script>
+</body>
+</html>
